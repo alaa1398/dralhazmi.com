@@ -23,6 +23,7 @@ Bilingual (English, Arabic RTL) static website for Dr. Alaa Alhazmi, built with 
 - Every change goes through a pull request into `main`; after merge confirm the "Deploy to GitHub Pages" run succeeded.
 - Design changes: draft pull request with screenshots, merge only after the owner approves.
 - Show the owner the exact before and after for any wording change.
+- Patient material from the clinic working group is published only with the `publish-approved-draft` skill (`.claude/skills/publish-approved-draft/`): Notion Approval must be Approved, and the agents never edit this site.
 
 ## Content rules (owner's; do not break or propose removing)
 
