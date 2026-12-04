@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { DRAFT, site, nav, ui, phone, faisalNote, whatsappLink, whatsappMessages, type Lang, type T } from '../data/site';
 import Wa from '../components/Wa.astro';
+import BrandHead from '../components/BrandHead.astro';
+import BrandMark from '../components/BrandMark.astro';
+import symbol from '../assets/brand/c11-symbol.svg';
 
 interface Props {
   lang: Lang;
@@ -33,8 +36,7 @@ const footerLinks = [
     <link rel="alternate" hreflang="en" href={site.url + href('en', path)} />
     <link rel="alternate" hreflang="ar" href={site.url + href('ar', path)} />
     <link rel="alternate" hreflang="x-default" href={site.url + '/'} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <BrandHead />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name[lang]} />
     <meta property="og:url" content={site.url + href(lang, path)} />
@@ -47,7 +49,6 @@ const footerLinks = [
     <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f8f5ef" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
@@ -56,8 +57,11 @@ const footerLinks = [
     <header class="header">
       <div class="wrap header-row">
         <a class="brand" href={href(lang, '')}>
-          <span class="brand-name">{site.name[lang]}</span>
-          <span class="brand-sub">{ui.tagline[lang]}</span>
+          <BrandMark />
+          <span class="brand-text">
+            <span class="brand-name">{site.brandName[lang]}</span>
+            <span class="brand-sub">{ui.tagline[lang]}</span>
+          </span>
         </a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>{ui.menu[lang]}</button>
         <nav class="nav" id="nav" aria-label={ui.mainNav[lang]}>
@@ -78,6 +82,7 @@ const footerLinks = [
 
     <footer class="footer">
       <div class="wrap">
+        <img class="footer-mark" src={symbol.src} alt="" width="72" height="72" loading="lazy" />
         <p class="colophon" aria-hidden="true">{site.name[lang]}</p>
         <p class="cred" dir="ltr" lang="en">{site.credentials}</p>
         <div class="footer-grid">

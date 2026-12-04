@@ -19,6 +19,8 @@ export const site = {
     ar: 'استشاري جراحة السمنة والجراحة الأيضية والروبوتية',
   },
   credentials: 'MD, FACS, ABS, ABOM, MBA',
+  // Header lockup beside the logo mark: the name as set in the brand lockup, without the title.
+  brandName: { en: 'Alaa Alhazmi', ar: 'علاء الحازمي' },
 };
 
 export const phone = {
@@ -88,7 +90,7 @@ export const ui = {
   breadcrumb: { en: 'Breadcrumb', ar: 'مسار الصفحة' },
   newTab: { en: 'opens in a new tab', ar: 'يفتح في نافذة جديدة' },
   discuss: { en: 'Discuss your options', ar: 'تحدّث معنا عن خياراتك العلاجية' },
-  tagline: { en: 'Bariatric, Metabolic & Robotic Surgery', ar: 'جراحة السمنة والجراحة الأيضية والروبوتية' },
+  tagline: { en: 'General & Bariatric Surgery', ar: 'الجراحة العامة وجراحة السمنة' },
 };
 
 export type Treatment = {
