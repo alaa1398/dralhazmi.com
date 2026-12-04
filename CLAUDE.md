@@ -11,6 +11,7 @@ Bilingual (English, Arabic RTL) static website for Dr. Alaa Alhazmi, built with 
 - `src/assets/brand/`: logo SVGs, favicon and app icons, referenced by file name (interim sketch files; see its README). `scripts/build-icons.mjs` rebuilds the icons.
 - `src/pages/[lang]/`: one file per page; `team.astro` is intentionally hidden.
 - `public/faisal/`: two static noindex pages required for a Google app review. Do not restyle or reword their Google API sections.
+- `FILES.md`: files kept off GitHub (screenshots and other media in `Private/`).
 
 ## Build and check
 
