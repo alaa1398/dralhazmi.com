@@ -1,0 +1,13 @@
+---
+// The logo mark for the header lockup. Decorative: the name beside it is real text.
+// Screen: gradient master at 48 px or larger, the small cut at 32 px on narrow phones.
+// Print: the flat master. The mark is never mirrored; in Arabic only its position changes.
+import symbol from '../assets/brand/c11-symbol.svg';
+import flat from '../assets/brand/c01-symbol.svg';
+import small from '../assets/brand/c01-small.svg';
+---
+<picture class="brand-mark">
+  <source media="(max-width: 30rem)" srcset={small.src} />
+  <img src={symbol.src} alt="" width="64" height="64" />
+</picture>
+<img class="brand-mark-print" src={flat.src} alt="" width="64" height="64" />
