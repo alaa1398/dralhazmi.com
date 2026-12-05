@@ -27,14 +27,23 @@ alaa1398/clinic-working-group `docs/WORKFLOW.md`.
 
 1. **Read it.** Fetch the Drafts page with the Notion MCP and check the
    conditions above. Note its Version, Member, and the Action Item it answers.
-2. **Ask where it goes** the first time a kind of material is published: a new
-   page (for example `src/pages/[lang]/learn/<slug>.astro`), a section on an
-   existing page, or a link from `resources.astro`. Navigation and layout
-   changes are design changes and need the owner's yes before building.
+2. **Ask where it goes** the first time a kind of material is published. A
+   patient guide goes in the education library: one file
+   `src/data/education/<slug>.ts` (shape in `types.ts`, examples in draft
+   PR #31) plus one line in `sheets` in `src/data/education/index.ts`; the
+   library builds `/learn/` and `/learn/<slug>/` from it. Other material may
+   need a section on an existing page or a link from `resources.astro`.
+   Navigation and layout changes are design changes and need the owner's
+   yes before building. The first guide also needs the owner's yes to point
+   the "Learn" menu item (`nav` in `src/data/site.ts`) at `learn` instead of
+   `media`.
 3. **Branch.** Create a branch from `main`. Never commit to `main`.
 4. **Build the content** in the site's own pattern: bilingual `{ en, ar }`
-   objects in the page, the existing components (`PageHero`, and so on) and
-   `global.css`. Put the approved text in word for word. Only layout,
+   objects (for a guide, in its `src/data/education/<slug>.ts`), the existing
+   components (`PageHero`, the library's guide page, and so on) and
+   `global.css` / `learn.css`. A guide gets `status: 'approved'` with
+   `reviewed` and `nextReview` dates (at most 3 years apart; the build fails
+   otherwise), an evidence tag on every item, and its sources as references. Put the approved text in word for word. Only layout,
    headings structure and components may differ from the draft (content rule
    7). Keep the draft's sources as a visible sources list.
 5. **Check it against every content rule** in `CLAUDE.md`, especially:
@@ -50,7 +59,8 @@ alaa1398/clinic-working-group `docs/WORKFLOW.md`.
    it yourself.
 6. **Update** `ui.reviewed` in `src/data/site.ts` to the current month in both
    languages (rule 13).
-7. **Build and check** as `CLAUDE.md` says:
+7. **Build and check** as `CLAUDE.md` says (`npm run check` runs most of
+   these, including the one-A4-sheet print check for guides):
    - the Node 24 build;
    - axe-core on every page in both languages (0 violations);
    - no horizontal overflow at 375px and 320px;
