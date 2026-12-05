@@ -1,0 +1,10 @@
+---
+// Favicon, app icons and manifest. Every file comes from src/assets/brand/ by name.
+import faviconSvg from '../assets/brand/c01-small.svg';
+import appleTouch from '../assets/brand/apple-touch-icon.png';
+---
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href={faviconSvg.src} sizes="any" />
+<link rel="apple-touch-icon" href={appleTouch.src} />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#ffffff" />

@@ -93,3 +93,21 @@ Contrast is the WCAG 2.x ratio, computed for each pair. Other changes in the sam
 - Hero spheres are pale brass and bronze; text selection is a pale brass tint; shadows are soot-based; the BMI input border is #857b6b (3.2:1 or more on every background, 4.2:1 on white, for the 3:1 non-text rule).
 - `theme-color` is #ffffff on every page.
 - Not changed: the 2017 leaf mark in the header (`src/assets/brand/leaf-mark.svg`) and the leaf favicon (`public/favicon.svg`) keep their purple and teal. The Kufi mark is still a sketch; the designer's final SVG replaces both.
+
+## Update: 103-M5 design (5 December 2026)
+
+The concept 22 Kufi palette above is retired. The site moved to logo concept 103-M5 "Two slopes", palette C11 (PR #34, live since 5 December 2026), and this branch now takes its design from `main`: `src/styles/global.css` (tokens and contrast notes), the header lockup and icons in `src/assets/brand/`. The leaf mark and leaf favicon are removed.
+
+The education pages (`src/styles/learn.css`) use mid-tone category and traffic-light hues, each 4.5:1 or more as text on white and on its own tint, with white on each at 4.8:1 or more:
+
+| Hue | Colour | Tint (4%) | Text blue `#1d72cd` on tint | Hue on tint | White on hue |
+|---|---|---|---|---|---|
+| Teal | `#0b7d76` | `#f5fafa` | 4.59 | 4.73 | 4.98 |
+| Coral | `#c13b2a` | `#fdf7f6` | 4.56 | 5.04 | 5.34 |
+| Amber | `#a35a00` | `#fbf8f5` | 4.57 | 4.93 | 5.22 |
+| Violet | `#6a4fd0` | `#f9f8fd` | 4.57 | 5.45 | 5.76 |
+| Sky | `#1d72cd` | `#f6f9fd` | 4.58 | 4.58 | 4.83 |
+| Leaf / green | `#2e7a32` | `#f7faf7` | 4.60 | 5.06 | 5.32 |
+| Red (emergency) | `#c42f24` | `#fdf7f6` | 4.56 | 5.24 | 5.55 |
+
+WCAG 2.x ratios from the relative-luminance formula, rounded down. Tints darker than 4% drop text blue below 4.5:1, so cards also get a hairline border and a 4 px top stripe in the hue.

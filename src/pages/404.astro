@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, ui } from '../data/site';
+import BrandHead from '../components/BrandHead.astro';
+import BrandMark from '../components/BrandMark.astro';
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -9,13 +11,12 @@ import { site } from '../data/site';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found | الصفحة غير موجودة | {site.name.en}</title>
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#ffffff" />
+    <BrandHead />
   </head>
   <body style="padding-block-end: 0;">
     <header class="header">
       <div class="wrap header-row">
-        <a class="brand" href="/"><span class="brand-name">{site.name.en}</span></a>
+        <a class="brand" href="/"><BrandMark /><span class="brand-text"><span class="brand-name">{site.brandName.en}</span><span class="brand-sub">{ui.tagline.en}</span></span></a>
       </div>
     </header>
     <main class="sec">

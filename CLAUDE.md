@@ -9,11 +9,13 @@ Files kept off GitHub (documents, media, sensitive files) are listed in `FILES.m
 - `src/data/site.ts`: shared copy, navigation, treatments, UI strings.
 - `src/layouts/Base.astro`: head, header, footer, contact bar.
 - `src/styles/global.css`: the whole design system (tokens, components, both languages).
-- `src/components/`: `PageHero`, `ContactBox`, `TreatmentList`, `Arcs`, `Wa`.
+- `src/components/`: `PageHero`, `ContactBox`, `TreatmentList`, `Arcs`, `Wa`, `BrandMark`, `BrandHead`.
+- `src/assets/brand/`: logo SVGs, favicon and app icons, referenced by file name (interim sketch files; see its README). `scripts/build-icons.mjs` rebuilds the icons.
 - `src/pages/[lang]/`: one file per page; `team.astro` is intentionally hidden.
 - `src/data/education/`: patient education guides (one file per guide) shown at `/learn/`. Every item carries an evidence tag and references; guides stay `draft` until the owner approves them. Source drafts, evidence reviews and open decisions are in `docs/education/`.
 - `src/styles/learn.css`: styles for the library, guides and their two-sided A4 print layout.
 - `public/faisal/`: two static noindex pages required for a Google app review. Do not restyle or reword their Google API sections.
+- `FILES.md`: files kept off GitHub (screenshots and other media in `Private/`).
 
 ## Build and check
 
@@ -28,6 +30,7 @@ Files kept off GitHub (documents, media, sensitive files) are listed in `FILES.m
 - Every change goes through a pull request into `main`; after merge confirm the "Deploy to GitHub Pages" run succeeded.
 - Design changes: draft pull request with screenshots, merge only after the owner approves.
 - Show the owner the exact before and after for any wording change.
+- Patient material from the clinic working group is published only with the `publish-approved-draft` skill (`.claude/skills/publish-approved-draft/`): Notion Approval must be Approved, and the agents never edit this site.
 
 ## Content rules (owner's; do not break or propose removing)
 
