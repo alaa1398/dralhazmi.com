@@ -26,6 +26,9 @@ pnpm-debug.log*
 # Personal and sensitive files (never committed)
 /Private/
 
+# Patient-education deliverables (moved here from Projects\patient-education); listed in FILES.md
+/patient-education/
+
 # Documents, media and archives stay on Asus/Surface; see FILES.md
 *.pdf
 *.doc
